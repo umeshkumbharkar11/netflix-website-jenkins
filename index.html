@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NETFLIX | Premium Streaming</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+header {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+    padding: 25px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(#000, transparent);
+}
+
+.logo {
+    font-size: 35px;
+    font-weight: 900;
+    color: #e50914;
+    letter-spacing: -2px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #e50914;
+}
+
+.signin {
+    background: #e50914;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    min-height: 720px;
+    height: 95vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 7%;
+    background:
+      linear-gradient(90deg, #080808 5%, rgba(0,0,0,.75) 40%, transparent),
+      linear-gradient(0deg, #080808 1%, transparent 55%),
+      url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=2000")
+      center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 3;
+    margin-top: 65px;
+}
+
+.tag {
+    color: #e50914;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 85px);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    color: #ddd;
+    line-height: 1.8;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: scale(1.06);
+}
+
+.play {
+    background: white;
+    color: black;
+}
+
+.more {
+    background: rgba(100,100,100,.7);
+    color: white;
+}
+
+/* RAIN EFFECT */
+.rain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.drop {
+    position: absolute;
+    top: -50px;
+    width: 1px;
+    height: 65px;
+    background: linear-gradient(transparent, rgba(255,255,255,.3));
+    animation: rainfall linear infinite;
+}
+
+@keyframes rainfall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* SECTIONS */
+.section {
+    padding: 45px 6%;
+}
+
+.section-title {
+    font-size: 27px;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.section-title span {
+    color: #e50914;
+}
+
+/* MOVIE CARDS */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.movie {
+    position: relative;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #181818;
+    transition: .35s;
+    cursor: pointer;
+}
+
+.movie:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 10px 35px rgba(229,9,20,.25);
+}
+
+.movie img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-info {
+    padding: 15px;
+}
+
+.movie-info h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.movie-info p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.badge {
+    display: inline-block;
+    background: #e50914;
+    padding: 5px 9px;
+    font-size: 10px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* DIGITAL BANNER */
+.banner {
+    margin: 30px 6%;
+    padding: 65px 35px;
+    border: 1px solid #333;
+    border-radius: 15px;
+    text-align: center;
+    background:
+      radial-gradient(circle at 20% 30%, #3d0710, transparent 40%),
+      linear-gradient(120deg, #16090c, #090909, #21060b);
+}
+
+.banner h2 {
+    font-size: clamp(27px, 5vw, 42px);
+    margin-bottom: 15px;
+}
+
+.banner p {
+    color: #bbb;
+    margin-bottom: 25px;
+}
+
+/* FOOTER */
+footer {
+    padding: 45px 6%;
+    border-top: 1px solid #222;
+    color: #888;
+    text-align: center;
+    line-height: 2;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1000px) {
+    .movie-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    header {
+        padding: 20px 5%;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        display: none;
+    }
+
+    .hero {
+        min-height: 650px;
+        background-position: center;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .movie img {
+        height: 220px;
+    }
+
+    .section {
+        padding: 30px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NETFLIX</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#trending">Trending</a>
+        <a href="#upcoming">Upcoming</a>
+        <a href="#about">About</a>
+        <button class="signin" onclick="alert('Welcome to Netflix!')">
+            Sign In
+        </button>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="rain" id="rain"></div>
+
+    <div class="hero-content">
+        <div class="tag">NETFLIX ORIGINAL EXPERIENCE</div>
+
+        <h1>ENTERTAINMENT<br>WITHOUT LIMITS.</h1>
+
+        <p>
+            Discover a world of unlimited entertainment.
+            Watch blockbuster movies, exclusive originals,
+            thrilling series and upcoming releases.
+            Your next favorite story starts here.
+        </p>
+
+        <div class="buttons">
+            <button class="btn play"
+              onclick="document.getElementById('trending').scrollIntoView({behavior:'smooth'})">
+              ▶ Explore Movies
+            </button>
+
+            <button class="btn more"
+              onclick="document.getElementById('upcoming').scrollIntoView({behavior:'smooth'})">
+              ⓘ Upcoming
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- TRENDING -->
+<section class="section" id="trending">
+
+    <h2 class="section-title">
+        Trending <span>Now</span>
+    </h2>
+
+    <div class="movie-grid">
+
+        <div class="movie">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500">
+            <div class="movie-info">
+                <span class="badge">TRENDING #1</span>
+                <h3>Dark Universe</h3>
+                <p>Sci-Fi • Thriller • 2026</p>
+            </div>
+        </div>
+
+        <div class="movie">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500">
+            <div class="movie-info">
+                <span class="badge">TOP MOVIE</span>
+                <h3>Lost World</h3>
+                <p>Adventure • Drama</p>
+            </div>
+        </div>
+
+        <div class="movie">
+            <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500">
+            <div class="movie-info">
+                <span class="badge">POPULAR</span>
+                <h3>Nightfall</h3>
+                <p>Mystery • Thriller</p>
+            </div>
+        </div>
+
+        <div class="movie">
+            <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=500">
+            <div class="movie-info">
+                <span class="badge">FEATURED</span>
+                <h3>Deep Ocean</h3>
+                <p>Adventure • Documentary</p>
+            </div>
+        </div>
+
+        <div class="movie">
+            <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=500">
+            <div class="movie-info">
+                <span class="badge">NEW</span>
+                <h3>Beyond Earth</h3>
+                <p>Science Fiction • Drama</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- UPCOMING MOVIES -->
+<section class="section" id="upcoming">
+
+    <h2 class="section-title">
+        Upcoming <span>Movies</span>
+    </h2>
+
+    <div class="movie-grid">
+
+        <div class="movie">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=500">
+            <div class="movie-info">
+                <span class="badge">COMING SOON</span>
+                <h3>Space Odyssey</h3>
+                <p>Upcoming • Sci-Fi</p>
+            </div>
+        </div>
+
+        <div class="movie">
+            <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=500">
+            <div class="movie-info">
+                <span class="badge">COMING SOON</span>
+                <h3>Wild Horizon</h3>
+                <p>Upcoming • Adventure</p>
+            </div>
+        </div>
+
+        <div class="movie">
+            <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=500">
+            <div class="movie-info">
+                <span class="badge">COMING SOON</span>
+                <h3>Silent Forest</h3>
+                <p>Upcoming • Mystery</p>
+            </div>
+        </div>
+
+        <div class="movie">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=500">
+            <div class="movie-info">
+                <span class="badge">COMING SOON</span>
+                <h3>Frozen Planet</h3>
+                <p>Upcoming • Fantasy</p>
+            </div>
+        </div>
+
+        <div class="movie">
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500">
+            <div class="movie-info">
+                <span class="badge">COMING SOON</span>
+                <h3>Hidden Valley</h3>
+                <p>Upcoming • Drama</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- DIGITAL BANNER -->
+<section class="banner" id="about">
+
+    <h2>THE FUTURE OF ENTERTAINMENT</h2>
+
+    <p>
+        Experience movies in a whole new digital world.
+        Premium visuals. Powerful stories. Unlimited possibilities.
+    </p>
+
+    <button class="signin"
+      onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      Explore Now
+    </button>
+
+</section>
+
+<footer>
+    <h2 style="color:#e50914;">NETFLIX</h2>
+    <p>Premium Entertainment Experience</p>
+    <p>Designed for Desktop, Tablet and Mobile.</p>
+    <p>© 2026 Netflix-inspired Demo UI. Educational project, not an official Netflix website.</p>
+</footer>
+
+<script>
+// RAIN ANIMATION
+const rain = document.getElementById("rain");
+
+for(let i = 0; i < 90; i++) {
+    const drop = document.createElement("div");
+    drop.className = "drop";
+
+    drop.style.left = Math.random() * 100 + "%";
+    drop.style.animationDuration = (0.5 + Math.random() * 1.5) + "s";
+    drop.style.animationDelay = Math.random() * 3 + "s";
+
+    rain.appendChild(drop);
+}
+</script>
+
+</body>
+</html>
+
